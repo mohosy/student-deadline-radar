@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Deadline Radar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header class="hero reveal">
+        <p class="kicker">Student Deadline Radar</p>
+        <h1>Turn assignment chaos into a daily game plan.</h1>
+        <p class="hero-sub">
+          Add work once, then get ranked priorities, a 14-day workload heatmap, and a smart
+          plan for today.
+        </p>
+      </header>
+
+      <section class="metric-grid reveal delay-1">
+        <article class="metric-card">
+          <p class="metric-label">Open Tasks</p>
+          <p class="metric-value" id="openTaskCount">0</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Overdue</p>
+          <p class="metric-value" id="overdueTaskCount">0</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Minutes Due (7d)</p>
+          <p class="metric-value" id="minutesDueSeven">0</p>
+        </article>
+      </section>
+
+      <section class="grid reveal delay-2">
+        <article class="panel">
+          <h2>Add Assignment</h2>
+          <form id="taskForm" class="form-grid">
+            <label>
+              Course
+              <input id="course" type="text" maxlength="50" placeholder="CSCI 270" required />
+            </label>
+            <label>
+              Assignment
+              <input id="title" type="text" maxlength="90" placeholder="HW 3 - Graph Search" required />
+            </label>
+            <label>
+              Due Date & Time
+              <input id="dueAt" type="datetime-local" required />
+            </label>
+            <label>
+              Estimated Minutes
+              <input id="estimateMin" type="number" min="15" max="900" value="120" required />
+            </label>
+            <label>
+              Difficulty (1-5)
+              <input id="difficulty" type="number" min="1" max="5" value="3" required />
+            </label>
+            <label>
+              Weight (1-5)
+              <input id="weight" type="number" min="1" max="5" value="3" required />
+            </label>
+            <button type="submit" class="btn btn-accent">Add Task</button>
+          </form>
+        </article>
+
+        <article class="panel" id="radarPanel">
+          <h2>Radar Ping</h2>
+          <p class="muted">No active deadlines yet.</p>
+        </article>
+      </section>
+
+      <section class="grid reveal delay-3">
+        <article class="panel">
+          <div class="row-head">
+            <h2>Priority Queue</h2>
+            <div class="filters" role="tablist" aria-label="Filter tasks">
+              <button class="chip is-active" data-filter="all" type="button">All</button>
+              <button class="chip" data-filter="today" type="button">Today</button>
+              <button class="chip" data-filter="overdue" type="button">Overdue</button>
+              <button class="chip" data-filter="done" type="button">Done</button>
+            </div>
+          </div>
+          <div id="taskList" class="task-list" aria-live="polite"></div>
+        </article>
+
+        <article class="panel">
+          <div class="row-head">
+            <h2>14-Day Heatmap</h2>
+            <span class="legend">daily estimated minutes due</span>
+          </div>
+          <div id="heatmap" class="heatmap"></div>
+        </article>
+      </section>
+
+      <section class="panel reveal delay-4">
+        <div class="row-head">
+          <h2>Today Planner</h2>
+          <label class="inline-input">
+            Available minutes today
+            <input id="availableMinutes" type="number" min="30" max="720" value="180" />
+          </label>
+          <button class="btn" id="generatePlanBtn" type="button">Generate Plan</button>
+        </div>
+        <div id="todayPlan" class="plan-list">
+          <p class="muted">Generate a plan to see recommended study blocks.</p>
+        </div>
+      </section>
+
+      <section class="panel reveal delay-4">
+        <div class="row-head">
+          <h2>Backup</h2>
+          <div class="backup-actions">
+            <button id="exportBtn" class="btn" type="button">Export JSON</button>
+            <label for="importFile" class="btn">Import JSON</label>
+            <input id="importFile" type="file" accept="application/json" />
+          </div>
+        </div>
+        <p class="muted">All data stays in your browser using localStorage.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
